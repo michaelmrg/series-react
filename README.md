@@ -1,16 +1,21 @@
-# React + Vite
+# SeriesHub
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+אתר React שמציג סדרות, עונות ופרקים.
 
-Currently, two official plugins are available:
+## הרצה
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
 
-## React Compiler
+1. תקלה #3
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+let votes לא מעדכן את המסך כי React לא יודע שהמשתנה השתנה, אפילו שרואים מספר עולה בקונסול. useState שומר את הערך אצל React, וכשקוראים ל־setVotes המסך מתעדכן.
 
-## Expanding the Oxlint configuration
+2. key ב־SeriesList
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+בחרנו ב־s.id. לא טוב להשתמש ב־index כי אחרי סינון או מיון המיקום משתנה ו־React עלול לבלבל בין הסדרות.
+
+3. מיון עותק ב־C3
+
+sort משנה את המערך המקורי. אם היינו ממיינים את series עצמו, הסדר המקורי היה נהרס, אז מיון של עותק שומר על המקור.
