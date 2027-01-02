@@ -9,7 +9,7 @@ seasons})
 return (
     <article className="series-card">
   <div className="series-card__top">
-    <h2 className="series-card__title">Code Red</h2>
+    <h2 className="series-card__title">{title}</h2>
     <span className={ended ? 'badge badge--ended': 'badge badge--running'}>
         {
             ended ? "הסתיימה":"משודרת"
