@@ -1,10 +1,12 @@
 import EpisodeItem from "./EpisodeItem.jsx";
 
 function SeasonList({ seasons }) {
+  const hasSeasons = seasons.length > 0;
+
   return (
     <div className="season-list">
-      {seasons.length === 0 && <p className="empty">לסדרה הזאת עוד אין פרקים</p>}
-      {seasons.length > 0 &&
+      {!hasSeasons && <p className="empty">לסדרה הזאת עוד אין פרקים</p>}
+      {hasSeasons &&
         seasons.map((season) => (
           <div className="season" key={season.number}>
             <h3 className="season__title">
